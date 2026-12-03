@@ -15,7 +15,7 @@ The mod should work out of the box without any configuration, however if you wan
 #### Reloading the config
 You can reload the config file using the command `/pronouns reload-config`. This requires either OP level 4 or the permission `playerpronouns.reload_config`.
 
-#### Adding custom pronouns (eg. neo-pronouns)
+#### Adding custom pronouns (eg. neoimport org.wildeprojekt.projektpronouns)
 To add custom pronoun sets, you can use the `single` and `pairs` options in the config file. `single` is for singular options such as `any` or `ask` while `pairs` is for pronouns that come in pairs and are used in the form `a/b`, for example `they` and `them`.
 
 #### Setting the default placeholder

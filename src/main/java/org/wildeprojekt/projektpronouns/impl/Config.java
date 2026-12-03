@@ -1,4 +1,4 @@
-package dev.ashhhleyyy.playerpronouns.impl;
+package org.wildeprojekt.projektpronouns.impl;
 
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
@@ -9,7 +9,7 @@ import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
-import dev.ashhhleyyy.playerpronouns.api.Pronoun;
+import org.wildeprojekt.projektpronouns.api.Pronoun;
 import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.IOException;
@@ -67,7 +67,7 @@ public class Config {
     }
 
     public static Config load() {
-        Path path = FabricLoader.getInstance().getConfigDir().resolve("player-pronouns.json");
+        Path path = FabricLoader.getInstance().getConfigDir().resolve("projekt-pronouns.json");
         if (!Files.exists(path)) {
             Config config = new Config();
             Optional<JsonElement> result = CODEC.encodeStart(JsonOps.INSTANCE, config).result();
@@ -86,7 +86,7 @@ public class Config {
                 String s = Files.readString(path);
                 JsonElement ele = JsonParser.parseString(s);
                 DataResult<Config> result = CODEC.decode(JsonOps.INSTANCE, ele).map(Pair::getFirst);
-                Optional<DataResult.Error<Config>> err = result.error();
+                Optional<DataResult.PartialResult<Config>> err = result.error();
                 err.ifPresent(e -> PlayerPronouns.LOGGER.warn("Failed to load config: {}", e.message()));
                 return result.result().orElseGet(Config::new);
             } catch (IOException e) {

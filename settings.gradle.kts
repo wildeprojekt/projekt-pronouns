@@ -9,11 +9,12 @@ pluginManagement {
 						url = uri("https://server.bbkr.space/artifactory/libs-release")
 				}
 				gradlePluginPortal()
-				mavenCentral()
 		}
 }
 
-rootProject.name = "player-pronouns"
+rootProject.name = "projekt-pronouns"
+
+enableFeaturePreview("VERSION_CATALOGS")
 
 dependencyResolutionManagement {
 		versionCatalogs {

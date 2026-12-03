@@ -1,11 +1,12 @@
 plugins {
-    id("fabric-loom") version "1.7-SNAPSHOT"
+    id("fabric-loom") version "0.12.+"
+    id("io.github.juuxel.loom-quiltflower") version "1.7.+"
     id("com.modrinth.minotaur") version "2.+"
     `maven-publish`
 }
 
-version = "2.2.0+1.20.5"
-group = "dev.ashhhleyyy"
+version = "1.0+1.20.1"
+group = "org.wildeprojekt"
 
 repositories {
     // needed for placeholder-api
@@ -51,15 +52,15 @@ tasks.processResources {
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
 
     withSourcesJar()
 }
 
 tasks.withType<JavaCompile> {
     options.encoding = "UTF-8"
-    options.release.set(21)
+    options.release.set(17)
 }
 
 tasks.jar {
@@ -69,7 +70,7 @@ tasks.jar {
 }
 
 modrinth {
-    projectId.set("player-pronouns")
+    projectId.set("projekt-pronouns")
     uploadFile.set(tasks.remapJar.get())
     dependencies {
         required.project("fabric-api")

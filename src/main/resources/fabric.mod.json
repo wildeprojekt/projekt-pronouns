@@ -5,25 +5,25 @@
   "name": "Player Pronouns",
   "description": "A server-side mod adding pronouns!",
   "authors": [
-    "Ashhhleyyy"
+    "Ashhhleyyy",
+    "xone"
   ],
   "contact": {
-    "sources": "https://github.com/ashhhleyyy/player-pronouns",
-    "issues": "https://github.com/ashhhleyyy/player-pronouns/issues",
-    "homepage": "https://ashhhleyyy.dev/projects/2021/player-pronouns"
+    "source": "https://github.com/wildeprojekt/projekt-pronouns",
+    "original": "https://github.com/ashhhleyyy/player-pronouns"
   },
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
     "main": [
-      "dev.ashhhleyyy.playerpronouns.impl.PlayerPronouns"
+      "org.wildeprojekt.projektpronouns.impl.PlayerPronouns"
     ]
   },
   "depends": {
-    "fabricloader": "*",
-    "fabric-api": "*",
-    "minecraft": ["1.20.5", "1.20.6"],
-    "placeholder-api": "*",
+    "fabricloader": ">=0.14.21",
+    "fabric": "*",
+    "minecraft": ">=1.20.1",
+    "placeholder-api": ">=2.1.1",
     "fabric-permissions-api-v0": "*"
   }
 }

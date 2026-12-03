@@ -1,4 +1,4 @@
-package dev.ashhhleyyy.playerpronouns.api;
+package org.wildeprojekt.projektpronouns.api;
 
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
@@ -6,7 +6,7 @@ import com.mojang.serialization.DataResult;
 import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
-import dev.ashhhleyyy.playerpronouns.impl.PlayerPronouns;
+import org.wildeprojekt.projektpronouns.impl.PlayerPronouns;
 import net.minecraft.text.*;
 
 import java.util.ArrayList;
@@ -60,7 +60,7 @@ public record Pronoun(
                 case "underline" -> style = style.withUnderline(true);
                 case "obfuscated" -> style = style.withObfuscated(true);
                 default -> {
-                    TextColor col = TextColor.parse(format).result().orElse(null);
+                    TextColor col = TextColor.parse(format);
                     if (col != null) {
                         style = style.withColor(col);
                     } else {

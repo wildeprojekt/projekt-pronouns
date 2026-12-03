@@ -1,12 +1,12 @@
-package dev.ashhhleyyy.playerpronouns.impl.data;
+package org.wildeprojekt.projektpronouns.impl.data;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
-import dev.ashhhleyyy.playerpronouns.api.Pronoun;
-import dev.ashhhleyyy.playerpronouns.impl.Config;
-import dev.ashhhleyyy.playerpronouns.impl.PlayerPronouns;
+import org.wildeprojekt.projektpronouns.api.Pronoun;
+import org.wildeprojekt.projektpronouns.impl.Config;
+import org.wildeprojekt.projektpronouns.impl.PlayerPronouns;
 import net.minecraft.text.MutableText;
 import net.minecraft.text.Style;
 import net.minecraft.text.Text;

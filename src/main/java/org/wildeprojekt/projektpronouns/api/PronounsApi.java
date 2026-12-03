@@ -1,4 +1,4 @@
-package dev.ashhhleyyy.playerpronouns.api;
+package org.wildeprojekt.projektpronouns.api;
 
 import java.util.UUID;
 
@@ -52,7 +52,7 @@ public final class PronounsApi {
      * 
      * This should not be called by most mods, unless they are implementing a custom backend.
      * 
-     * @param setter The setter to configure
+     * @param reader The reader to configure
      */
     public static void initSetter(PronounSetter setter) {
         if (SETTER != null) {

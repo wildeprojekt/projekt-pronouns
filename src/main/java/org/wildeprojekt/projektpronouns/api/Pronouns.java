@@ -1,9 +1,9 @@
-package dev.ashhhleyyy.playerpronouns.api;
+package org.wildeprojekt.projektpronouns.api;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.text.Text;
-import net.minecraft.text.TextCodecs;
+import net.minecraft.util.dynamic.Codecs;
 
 /**
  * A combined set of {@link Pronoun}s
@@ -18,7 +18,7 @@ public record Pronouns(
 ) {
     public static final Codec<Pronouns> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Codec.STRING.fieldOf("raw").forGetter(Pronouns::raw),
-            TextCodecs.CODEC.fieldOf("formatted").forGetter(Pronouns::formatted),
+            Codecs.TEXT.fieldOf("formatted").forGetter(Pronouns::formatted),
             Codec.BOOL.optionalFieldOf("remote", false).forGetter(Pronouns::remote)
     ).apply(instance, Pronouns::new));
 }

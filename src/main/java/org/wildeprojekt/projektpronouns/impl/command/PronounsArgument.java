@@ -1,9 +1,9 @@
-package dev.ashhhleyyy.playerpronouns.impl.command;
+package org.wildeprojekt.projektpronouns.impl.command;
 
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 
-import dev.ashhhleyyy.playerpronouns.impl.data.PronounList;
+import org.wildeprojekt.projektpronouns.impl.data.PronounList;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
 

@@ -1,9 +1,9 @@
-package dev.ashhhleyyy.playerpronouns.impl.data;
+package org.wildeprojekt.projektpronouns.impl.data;
 
 import org.jetbrains.annotations.Nullable;
 
-import dev.ashhhleyyy.playerpronouns.api.Pronouns;
-import dev.ashhhleyyy.playerpronouns.impl.PlayerPronouns;
+import org.wildeprojekt.projektpronouns.api.Pronouns;
+import org.wildeprojekt.projektpronouns.impl.PlayerPronouns;
 
 import java.io.DataInputStream;
 import java.io.IOException;

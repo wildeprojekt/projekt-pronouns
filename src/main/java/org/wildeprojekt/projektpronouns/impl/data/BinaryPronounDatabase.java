@@ -1,11 +1,11 @@
-package dev.ashhhleyyy.playerpronouns.impl.data;
+package org.wildeprojekt.projektpronouns.impl.data;
 
 import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.minecraft.text.Text;
 import org.jetbrains.annotations.Nullable;
 
-import dev.ashhhleyyy.playerpronouns.api.Pronouns;
+import org.wildeprojekt.projektpronouns.api.Pronouns;
 
 import java.io.*;
 import java.nio.file.Files;

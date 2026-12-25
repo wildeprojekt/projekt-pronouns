@@ -30,7 +30,7 @@ public class PronounsCommand {
 
                             Map<String, Text> pronounTexts = PronounList.get().getCalculatedPronounStrings();
                             if (!ProjektPronouns.config.allowCustom() && !pronounTexts.containsKey(pronounsString)) {
-                                ctx.getSource().sendError(Text.translatable("wildeprojekt.pronouns.custom_disabled"));
+                                ctx.getSource().sendError(Text.translatable("wildeprojekt.command.pronouns.custom_disabled"));
                                 return 0;
                             }
 
@@ -42,9 +42,9 @@ public class PronounsCommand {
                             }
 
                             if (!PronounsApi.getSetter().setPronouns(player, pronouns)) {
-                                ctx.getSource().sendError(Text.translatable("wildeprojekt.pronouns.set_fail"));
+                                ctx.getSource().sendError(Text.translatable("wildeprojekt.command.pronouns.set_fail"));
                             } else {
-                                ctx.getSource().sendFeedback(() -> Text.translatable("wildeprojekt.pronouns.set")
+                                ctx.getSource().sendFeedback(() -> Text.translatable("wildeprojekt.command.pronouns.set")
                                         .append(pronouns.formatted())
                                         .formatted(Formatting.RESET), false);
                             }
@@ -56,7 +56,7 @@ public class PronounsCommand {
                         .requires(ctx -> Permissions.check(ctx, "wildeprojekt.pronouns.reload", 4))
                         .executes(ctx -> {
                             ProjektPronouns.reloadConfig();
-                            ctx.getSource().sendFeedback(() -> Text.translatable("wildeprojekt.pronouns.reload").formatted(Formatting.RESET), true);
+                            ctx.getSource().sendFeedback(() -> Text.translatable("wildeprojekt.command.pronouns.reload").formatted(Formatting.RESET), true);
                             return Command.SINGLE_SUCCESS;
                         })
 //                ).then(literal("unset")

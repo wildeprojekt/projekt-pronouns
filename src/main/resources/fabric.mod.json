@@ -16,7 +16,7 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "org.wildeprojekt.projektpronouns.impl.PlayerPronouns"
+      "org.wildeprojekt.pronouns.impl.ProjektPronouns"
     ]
   },
   "depends": {

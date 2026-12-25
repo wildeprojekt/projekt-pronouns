@@ -12,7 +12,7 @@ pluginManagement {
 		}
 }
 
-rootProject.name = "projekt pronouns"
+rootProject.name = "projekt-pronouns"
 
 enableFeaturePreview("VERSION_CATALOGS")
 

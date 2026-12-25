@@ -1,4 +1,4 @@
-package org.wildeprojekt.projektpronouns.impl;
+package org.wildeprojekt.pronouns.impl;
 
 import eu.pb4.placeholders.api.PlaceholderContext;
 import eu.pb4.placeholders.api.PlaceholderResult;
@@ -15,11 +15,11 @@ import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import org.wildeprojekt.projektpronouns.api.Pronouns;
-import org.wildeprojekt.projektpronouns.api.PronounsApi;
-import org.wildeprojekt.projektpronouns.impl.command.PronounsCommand;
-import org.wildeprojekt.projektpronouns.impl.data.PronounDatabase;
-import org.wildeprojekt.projektpronouns.impl.data.PronounList;
+import org.wildeprojekt.pronouns.api.Pronouns;
+import org.wildeprojekt.pronouns.api.PronounsApi;
+import org.wildeprojekt.pronouns.impl.command.PronounsCommand;
+import org.wildeprojekt.pronouns.impl.data.PronounDatabase;
+import org.wildeprojekt.pronouns.impl.data.PronounList;
 
 import java.io.IOException;
 import java.net.URI;
@@ -34,9 +34,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-public class PlayerPronouns implements ModInitializer, PronounsApi.PronounReader, PronounsApi.PronounSetter {
-    public static final Logger LOGGER = LoggerFactory.getLogger(PlayerPronouns.class);
-    public static final String MOD_ID = "playerpronouns";
+public class ProjektPronouns implements ModInitializer, PronounsApi.PronounReader, PronounsApi.PronounSetter {
+    public static final Logger LOGGER = LoggerFactory.getLogger(ProjektPronouns.class);
+    public static final String MOD_ID = "wildeprojekt_pronouns";
 
     private static final Map<String, String> PRONOUNDB_ID_MAP = new HashMap<>() {{
         // short pronoun set identifier map from https://pronoundb.org/docs
@@ -67,7 +67,7 @@ public class PlayerPronouns implements ModInitializer, PronounsApi.PronounReader
 
     @Override
     public void onInitialize() {
-        LOGGER.info("Player Pronouns initialising...");
+        LOGGER.info("Projekt Pronouns initialising...");
 
         config = Config.load();
         PronounList.load(config);
@@ -78,7 +78,7 @@ public class PlayerPronouns implements ModInitializer, PronounsApi.PronounReader
                 if (!Files.exists(playerData)) {
                     Files.createDirectories(playerData);
                 }
-                pronounDatabase = PronounDatabase.load(playerData.resolve("pronouns.dat"));
+                pronounDatabase = PronounDatabase.load(playerData.resolve("pronouns/players.db"));
             } catch (IOException e) {
                 LOGGER.error("Failed to create/load pronoun database!", e);
             }

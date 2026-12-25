@@ -1,10 +1,10 @@
-package org.wildeprojekt.projektpronouns.impl.data;
+package org.wildeprojekt.pronouns.impl.data;
 
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
 
-import org.wildeprojekt.projektpronouns.api.Pronouns;
-import org.wildeprojekt.projektpronouns.impl.PlayerPronouns;
+import org.wildeprojekt.pronouns.api.Pronouns;
+import org.wildeprojekt.pronouns.impl.ProjektPronouns;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
@@ -20,11 +20,11 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-/**
- * An improved version of {@link org.wildeprojekt.projektpronouns.data.BinaryPronounDatabase} that uses a palette
- * for efficiency when storing lots of players. It also supports versioning of the file to allow for changes to be
- * made to the format in the future.
- */
+///**
+// * An improved version of {@link org.wildeprojekt.pronouns.data.BinaryPronounDatabase} that uses a palette
+// * for efficiency when storing lots of players. It also supports versioning of the file to allow for changes to be
+// * made to the format in the future.
+// */
 public class PalettePronounDatabase implements PronounDatabase {
     public static final int VERSION_NUMBER = 1;
     private final Path databasePath;
@@ -135,7 +135,7 @@ public class PalettePronounDatabase implements PronounDatabase {
                     int pronounIndex = in.readInt();
                     Pronouns old = data.put(uuid, palette.get(pronounIndex));
                     if (old != null) {
-                        PlayerPronouns.LOGGER.warn("Duplicate UUID in database: " + uuid);
+                        ProjektPronouns.LOGGER.warn("Duplicate UUID in database: " + uuid);
                     }
                 }
             }

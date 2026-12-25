@@ -1,4 +1,4 @@
-package org.wildeprojekt.projektpronouns.api;
+package org.wildeprojekt.pronouns.api;
 
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
@@ -6,7 +6,7 @@ import com.mojang.serialization.DataResult;
 import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
-import org.wildeprojekt.projektpronouns.impl.PlayerPronouns;
+import org.wildeprojekt.pronouns.impl.ProjektPronouns;
 import net.minecraft.text.*;
 
 import java.util.ArrayList;
@@ -64,7 +64,7 @@ public record Pronoun(
                     if (col != null) {
                         style = style.withColor(col);
                     } else {
-                        PlayerPronouns.LOGGER.warn("Invalid formatting: {}", format);
+                        ProjektPronouns.LOGGER.warn("Invalid formatting: {}", format);
                     }
                 }
             }

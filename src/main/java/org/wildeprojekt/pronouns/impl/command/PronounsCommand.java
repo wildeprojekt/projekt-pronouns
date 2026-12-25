@@ -1,12 +1,12 @@
-package org.wildeprojekt.projektpronouns.impl.command;
+package org.wildeprojekt.pronouns.impl.command;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 
-import org.wildeprojekt.projektpronouns.api.Pronouns;
-import org.wildeprojekt.projektpronouns.api.PronounsApi;
-import org.wildeprojekt.projektpronouns.impl.data.PronounList;
-import org.wildeprojekt.projektpronouns.impl.PlayerPronouns;
+import org.wildeprojekt.pronouns.api.Pronouns;
+import org.wildeprojekt.pronouns.api.PronounsApi;
+import org.wildeprojekt.pronouns.impl.data.PronounList;
+import org.wildeprojekt.pronouns.impl.ProjektPronouns;
 import me.lucko.fabric.api.permissions.v0.Permissions;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -16,7 +16,7 @@ import net.minecraft.util.Formatting;
 import java.util.Map;
 
 import static com.mojang.brigadier.arguments.StringArgumentType.getString;
-import static org.wildeprojekt.projektpronouns.impl.command.PronounsArgument.pronouns;
+import static org.wildeprojekt.pronouns.impl.command.PronounsArgument.pronouns;
 import static net.minecraft.server.command.CommandManager.literal;
 
 public class PronounsCommand {
@@ -29,8 +29,8 @@ public class PronounsCommand {
                             String pronounsString = getString(ctx, "pronouns");
 
                             Map<String, Text> pronounTexts = PronounList.get().getCalculatedPronounStrings();
-                            if (!PlayerPronouns.config.allowCustom() && !pronounTexts.containsKey(pronounsString)) {
-                                ctx.getSource().sendError(Text.translatable("player_pronouns.custom_disabled"));
+                            if (!ProjektPronouns.config.allowCustom() && !pronounTexts.containsKey(pronounsString)) {
+                                ctx.getSource().sendError(Text.translatable("wildeprojekt.pronouns.custom_disabled"));
                                 return 0;
                             }
 
@@ -42,9 +42,9 @@ public class PronounsCommand {
                             }
 
                             if (!PronounsApi.getSetter().setPronouns(player, pronouns)) {
-                                ctx.getSource().sendError(Text.translatable("player_pronouns.set_fail"));
+                                ctx.getSource().sendError(Text.translatable("wildeprojekt.pronouns.set_fail"));
                             } else {
-                                ctx.getSource().sendFeedback(() -> Text.translatable("player_pronouns.set")
+                                ctx.getSource().sendFeedback(() -> Text.translatable("wildeprojekt.pronouns.set")
                                         .append(pronouns.formatted())
                                         .formatted(Formatting.RESET), false);
                             }
@@ -53,10 +53,10 @@ public class PronounsCommand {
                         })
 //                    )
                 ).then(literal("reload")
-                        .requires(ctx -> Permissions.check(ctx, "playerpronouns.reload_config", 4))
+                        .requires(ctx -> Permissions.check(ctx, "wildeprojekt.pronouns.reload", 4))
                         .executes(ctx -> {
-                            PlayerPronouns.reloadConfig();
-                            ctx.getSource().sendFeedback(() -> Text.translatable("player_pronouns.reload").formatted(Formatting.RESET), true);
+                            ProjektPronouns.reloadConfig();
+                            ctx.getSource().sendFeedback(() -> Text.translatable("wildeprojekt.pronouns.reload").formatted(Formatting.RESET), true);
                             return Command.SINGLE_SUCCESS;
                         })
 //                ).then(literal("unset")

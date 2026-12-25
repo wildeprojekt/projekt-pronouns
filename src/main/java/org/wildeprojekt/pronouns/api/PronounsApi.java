@@ -1,4 +1,4 @@
-package org.wildeprojekt.projektpronouns.api;
+package org.wildeprojekt.pronouns.api;
 
 import java.util.UUID;
 
@@ -47,13 +47,13 @@ public final class PronounsApi {
         READER = reader;
     }
 
-    /**
-     * Makes the passed setter be set as the default.
-     * 
-     * This should not be called by most mods, unless they are implementing a custom backend.
-     * 
-     * @param reader The reader to configure
-     */
+//    /**
+//     * Makes the passed setter be set as the default.
+//     *
+//     * This should not be called by most mods, unless they are implementing a custom backend.
+//     *
+//     * @param reader The reader to configure
+//     */
     public static void initSetter(PronounSetter setter) {
         if (SETTER != null) {
             throw new IllegalStateException("PronounSetter has already been initialised");

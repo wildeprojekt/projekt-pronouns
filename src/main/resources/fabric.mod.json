@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "playerpronouns",
+  "id": "wildeprojekt_pronouns",
   "version": "${version}",
-  "name": "Player Pronouns",
+  "name": "Projekt Pronouns",
   "description": "A server-side mod adding pronouns!",
   "authors": [
     "Ashhhleyyy",

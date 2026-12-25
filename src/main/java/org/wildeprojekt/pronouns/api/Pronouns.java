@@ -1,4 +1,4 @@
-package org.wildeprojekt.projektpronouns.api;
+package org.wildeprojekt.pronouns.api;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;

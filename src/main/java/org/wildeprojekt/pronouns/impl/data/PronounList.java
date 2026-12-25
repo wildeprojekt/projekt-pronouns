@@ -1,12 +1,12 @@
-package org.wildeprojekt.projektpronouns.impl.data;
+package org.wildeprojekt.pronouns.impl.data;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
-import org.wildeprojekt.projektpronouns.api.Pronoun;
-import org.wildeprojekt.projektpronouns.impl.Config;
-import org.wildeprojekt.projektpronouns.impl.PlayerPronouns;
+import org.wildeprojekt.pronouns.api.Pronoun;
+import org.wildeprojekt.pronouns.impl.Config;
+import org.wildeprojekt.pronouns.impl.ProjektPronouns;
 import net.minecraft.text.MutableText;
 import net.minecraft.text.Style;
 import net.minecraft.text.Text;
@@ -107,7 +107,7 @@ public class PronounList {
             jsonPairs.forEach(e -> pairs.add(new Pronoun(e.getAsString(), Style.EMPTY)));
             return new Pair<>(single, pairs);
         } catch (IOException e) {
-            PlayerPronouns.LOGGER.error("Failed to load default pronouns!", e);
+            ProjektPronouns.LOGGER.error("Failed to load default pronouns!", e);
             return new Pair<>(Collections.emptyList(), Collections.emptyList());
         }
     }

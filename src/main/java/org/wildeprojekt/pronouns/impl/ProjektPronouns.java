@@ -36,7 +36,7 @@ import java.util.UUID;
 
 public class ProjektPronouns implements ModInitializer, PronounsApi.PronounReader, PronounsApi.PronounSetter {
     public static final Logger LOGGER = LoggerFactory.getLogger(ProjektPronouns.class);
-    public static final String MOD_ID = "wildeprojekt_pronouns";
+    public static final String MOD_ID = "wildeprojekt";
 
     private static final Map<String, String> PRONOUNDB_ID_MAP = new HashMap<>() {{
         // short pronoun set identifier map from https://pronoundb.org/docs
@@ -78,7 +78,7 @@ public class ProjektPronouns implements ModInitializer, PronounsApi.PronounReade
                 if (!Files.exists(playerData)) {
                     Files.createDirectories(playerData);
                 }
-                pronounDatabase = PronounDatabase.load(playerData.resolve("pronouns/players.db"));
+                pronounDatabase = PronounDatabase.load(playerData.resolve("pronouns.dat"));
             } catch (IOException e) {
                 LOGGER.error("Failed to create/load pronoun database!", e);
             }

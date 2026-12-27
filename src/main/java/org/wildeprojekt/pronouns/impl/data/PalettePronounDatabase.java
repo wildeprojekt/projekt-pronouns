@@ -1,9 +1,9 @@
-package dev.ashhhleyyy.playerpronouns.impl.data;
+package org.wildeprojekt.pronouns.impl.data;
 
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
-import dev.ashhhleyyy.playerpronouns.api.Pronouns;
-import dev.ashhhleyyy.playerpronouns.impl.PlayerPronouns;
+import org.wildeprojekt.pronouns.api.Pronouns;
+import org.wildeprojekt.pronouns.impl.ProjektPronouns;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
@@ -20,7 +20,7 @@ import java.util.UUID;
 import net.minecraft.util.Tuple;
 
 /**
- * An improved version of {@link dev.ashhhleyyy.playerpronouns.impl.data.BinaryPronounDatabase} that uses a palette
+ * An improved version of {@link BinaryPronounDatabase} that uses a palette
  * for efficiency when storing lots of players. It also supports versioning of the file to allow for changes to be
  * made to the format in the future.
  */
@@ -81,7 +81,7 @@ public class PalettePronounDatabase implements PronounDatabase {
                     int pronounIndex = in.readInt();
                     Pronouns old = data.put(uuid, palette.get(pronounIndex));
                     if (old != null) {
-                        PlayerPronouns.LOGGER.warn("Duplicate UUID in database: {}", uuid);
+                        ProjektPronouns.LOGGER.warn("Duplicate UUID in database: {}", uuid);
                     }
                 }
             }

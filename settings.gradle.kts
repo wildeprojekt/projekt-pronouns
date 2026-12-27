@@ -8,7 +8,7 @@ pluginManagement {
     }
 }
 
-rootProject.name = "player-pronouns"
+rootProject.name = "projekt-pronouns"
 
 dependencyResolutionManagement {
     versionCatalogs {

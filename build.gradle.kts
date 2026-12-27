@@ -68,7 +68,7 @@ tasks.jar {
 }
 
 modrinth {
-    projectId.set("player-pronouns")
+    projectId.set("projekt-pronouns")
     uploadFile.set(tasks.jar)
     dependencies {
         required.project("fabric-api")

@@ -1,4 +1,4 @@
-package dev.ashhhleyyy.playerpronouns.api;
+package org.wildeprojekt.pronouns.api;
 
 import java.util.Optional;
 import java.util.UUID;

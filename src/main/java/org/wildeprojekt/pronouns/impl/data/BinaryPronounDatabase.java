@@ -1,6 +1,6 @@
-package dev.ashhhleyyy.playerpronouns.impl.data;
+package org.wildeprojekt.pronouns.impl.data;
 
-import dev.ashhhleyyy.playerpronouns.api.Pronouns;
+import org.wildeprojekt.pronouns.api.Pronouns;
 import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import org.jetbrains.annotations.Nullable;
@@ -29,7 +29,7 @@ public class BinaryPronounDatabase {
         Object2ObjectMap<UUID, Pronouns> pronouns = new Object2ObjectOpenHashMap<>();
         Map<String, Component> pronounStrings = PronounList.get().getCalculatedPronounStrings();
         for (var entry : BinaryPronounDatabase.load(path).data.entrySet()) {
-            Component formatted = Component.literal(entry.getValue());
+            Component formatted = Component.translatable(entry.getValue());
             if (pronounStrings.containsKey(entry.getValue())) {
                 formatted = pronounStrings.get(entry.getValue());
             }

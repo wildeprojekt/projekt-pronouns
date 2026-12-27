@@ -1,7 +1,7 @@
-package dev.ashhhleyyy.playerpronouns.impl.data;
+package org.wildeprojekt.pronouns.impl.data;
 
-import dev.ashhhleyyy.playerpronouns.api.Pronouns;
-import dev.ashhhleyyy.playerpronouns.impl.PlayerPronouns;
+import org.wildeprojekt.pronouns.api.Pronouns;
+import org.wildeprojekt.pronouns.impl.ProjektPronouns;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.DataInputStream;
@@ -28,10 +28,10 @@ public interface PronounDatabase {
         }
 
         if (legacy) {
-            PlayerPronouns.LOGGER.info("Old (1.0.0) format pronoun database found, converting...");
+            ProjektPronouns.LOGGER.info("Old (1.0.0) format pronoun database found, converting...");
             Path backupPath = path.getParent().resolve(path.getFileName().toString() + ".bak");
             Files.copy(path, backupPath);
-            PlayerPronouns.LOGGER.info("Old database backed up to {}", backupPath);
+            ProjektPronouns.LOGGER.info("Old database backed up to {}", backupPath);
             return BinaryPronounDatabase.convert(path);
         }
 

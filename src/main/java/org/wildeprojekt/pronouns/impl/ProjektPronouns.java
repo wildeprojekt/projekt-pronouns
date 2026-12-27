@@ -1,14 +1,13 @@
-package dev.ashhhleyyy.playerpronouns.impl;
+package org.wildeprojekt.pronouns.impl;
 
 import com.google.common.collect.Iterators;
-import dev.ashhhleyyy.playerpronouns.api.ExtraPronounProvider;
-import dev.ashhhleyyy.playerpronouns.api.Pronouns;
-import dev.ashhhleyyy.playerpronouns.api.PronounsApi;
-import dev.ashhhleyyy.playerpronouns.impl.command.PronounsCommand;
-import dev.ashhhleyyy.playerpronouns.impl.data.PronounDatabase;
-import dev.ashhhleyyy.playerpronouns.impl.data.PronounList;
-import dev.ashhhleyyy.playerpronouns.impl.interop.PronounDbClient;
-import eu.pb4.placeholders.api.PlaceholderContext;
+import org.wildeprojekt.pronouns.api.ExtraPronounProvider;
+import org.wildeprojekt.pronouns.api.Pronouns;
+import org.wildeprojekt.pronouns.api.PronounsApi;
+import org.wildeprojekt.pronouns.impl.command.PronounsCommand;
+import org.wildeprojekt.pronouns.impl.data.PronounDatabase;
+import org.wildeprojekt.pronouns.impl.data.PronounList;
+import org.wildeprojekt.pronouns.impl.interop.PronounDbClient;
 import eu.pb4.placeholders.api.PlaceholderResult;
 import eu.pb4.placeholders.api.Placeholders;
 import eu.pb4.placeholders.api.ServerPlaceholderContext;
@@ -21,7 +20,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.storage.LevelResource;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
@@ -36,10 +34,10 @@ import java.util.UUID;
 
 import static java.util.Calendar.getInstance;
 
-public class PlayerPronouns implements ModInitializer, PronounsApi.PronounReader, PronounsApi.PronounSetter {
-    public static final Logger LOGGER = LoggerFactory.getLogger(PlayerPronouns.class);
-    public static final String MOD_ID = "playerpronouns";
-    public static final String USER_AGENT = "player-pronouns/1.0 (+https://ashhhleyyy.dev/projects/2021/player-pronouns)";
+public class ProjektPronouns implements ModInitializer, PronounsApi.PronounReader, PronounsApi.PronounSetter {
+    public static final Logger LOGGER = LoggerFactory.getLogger(ProjektPronouns.class);
+    public static final String MOD_ID = "wildeprojekt";
+    public static final String USER_AGENT = "projekt-pronouns/1.0 (+https://ashhhleyyy.dev/projects/2021/projekt-pronouns)";
     public static final byte[][] OWOS = new byte[][]{new byte[]{73,110,106,101,99,116,105,110,103,32,119,111,107,101,46,46,46},new byte[]{85,112,103,114,97,100,105,110,103,32,97,109,97,116,101,117,114,32,110,111,117,110,115,46,46,46},new byte[]{80,114,101,112,97,114,105,110,103,32,65,98,115,116,114,97,99,116,80,114,111,110,111,117,110,80,114,111,118,105,100,101,114,70,97,99,116,111,114,121,46,46,46},new byte[]{84,114,97,110,115,105,110,103,32,103,101,110,100,101,114,115,46,46,46},new byte[]{77,97,107,105,110,103,32,116,104,101,32,102,114,111,103,115,32,103,97,121,46,46,46},new byte[]{70,108,121,105,110,103,32,102,108,97,103,115,46,46,46},new byte[]{76,111,99,97,116,105,110,103,32,66,108,97,104,97,106,46,46,46},new byte[]{72,97,112,112,121,32,112,114,105,100,101,32,109,111,110,116,104,33,33}};
     public static Config config;
     private PronounDatabase pronounDatabase;
@@ -56,7 +54,7 @@ public class PlayerPronouns implements ModInitializer, PronounsApi.PronounReader
 
     @Override
     public void onInitialize() {
-        LOGGER.info("[PlayerPronouns] {}", new String(OWOS[getInstance().get(2) == 5 ? OWOS.length - 1 : new Random().nextInt(OWOS.length - 1)]));
+        LOGGER.info("[Projekt Pronouns initialising...] {}", new String(OWOS[getInstance().get(2) == 5 ? OWOS.length - 1 : new Random().nextInt(OWOS.length - 1)]));
 
         config = Config.load();
         PronounList.load(config);
@@ -112,10 +110,10 @@ public class PlayerPronouns implements ModInitializer, PronounsApi.PronounReader
             PronounsCommand.register(dispatcher);
         });
 
-        Placeholders.registerServer(PlayerPronouns.identifier("pronouns"), (ctx, argument) ->
+        Placeholders.registerServer(ProjektPronouns.identifier("pronouns"), (ctx, argument) ->
                 fromContext(ctx, argument, true));
 
-        Placeholders.registerServer(PlayerPronouns.identifier("raw_pronouns"), (ctx, argument) ->
+        Placeholders.registerServer(ProjektPronouns.identifier("raw_pronouns"), (ctx, argument) ->
                 fromContext(ctx, argument, false));
 
         PronounsApi.initReader(this);
@@ -139,7 +137,7 @@ public class PlayerPronouns implements ModInitializer, PronounsApi.PronounReader
                         if (!newPronouns.equals(currentPronouns) || !alreadySet) {
                             ServerPlayer playerEntity = server.getPlayerList().getPlayer(player);
                             if (playerEntity != null) {
-                                var message = Component.literal("Set your pronouns to " + pronouns + " (from ").append(provider.getName()).append(")");
+                                var message = Component.translatable("Set your pronouns to " + pronouns + " (from ").append(provider.getName()).append(")");
                                 playerEntity.sendSystemMessage(message.withStyle(ChatFormatting.GREEN));
                             }
                         }

@@ -1,7 +1,7 @@
-package dev.ashhhleyyy.playerpronouns.impl.interop;
+package org.wildeprojekt.pronouns.impl.interop;
 
-import dev.ashhhleyyy.playerpronouns.api.ExtraPronounProvider;
-import dev.ashhhleyyy.playerpronouns.impl.PlayerPronouns;
+import org.wildeprojekt.pronouns.api.ExtraPronounProvider;
+import org.wildeprojekt.pronouns.impl.ProjektPronouns;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -24,14 +24,14 @@ public class PronounDbClient implements ExtraPronounProvider {
     private static final Logger LOGGER = LoggerFactory.getLogger(PronounDbClient.class);
     private static final Map<String, String> PRONOUNDB_ID_MAP = new HashMap<>() {{
         // short pronoun set identifier map from https://pronoundb.org/wiki/api-docs
-        put("he", "he/him");
-        put("it", "it/its");
-        put("she", "she/her");
-        put("they", "they/them");
-        put("any", "any");
-        put("ask", "ask");
-        put("avoid", "avoid");
-        put("other", "other");
+//        put("he", "he/him");
+//        put("it", "it/its");
+//        put("she", "she/her");
+//        put("they", "they/them");
+//        put("any", "any");
+//        put("ask", "ask");
+//        put("avoid", "avoid");
+//        put("other", "other");
     }};
 
     private final HttpClient client;
@@ -48,7 +48,7 @@ public class PronounDbClient implements ExtraPronounProvider {
         try {
             URI url = new URI("https://pronoundb.org/api/v2/lookup?platform=minecraft&ids=" + playerId);
             var req = HttpRequest.newBuilder(url)
-                    .header("User-Agent", PlayerPronouns.USER_AGENT)
+                    .header("User-Agent", ProjektPronouns.USER_AGENT)
                     .GET()
                     .timeout(Duration.ofSeconds(10))
                     .build();
@@ -97,16 +97,16 @@ public class PronounDbClient implements ExtraPronounProvider {
 
     @Override
     public Identifier getId() {
-        return PlayerPronouns.identifier("pronoundb.org");
+        return ProjektPronouns.identifier("pronoundb.org");
     }
 
     @Override
     public Component getName() {
-        return Component.literal("PronounDB");
+        return Component.translatable("PronounDB");
     }
 
     @Override
     public boolean enabled() {
-        return PlayerPronouns.config.integrations().pronounDB();
+        return ProjektPronouns.config.integrations().pronounDB();
     }
 }

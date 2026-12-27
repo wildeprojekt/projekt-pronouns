@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "id": "playerpronouns",
+  "id": "wildeprojekt_pronouns",
   "version": "${version}",
-  "name": "Player Pronouns",
+  "name": "Projekt Pronouns",
   "description": "A server-side mod adding pronouns!",
   "authors": [
-    "Ashhhleyyy"
+    "Ashhhleyyy",
+    "xone"
   ],
   "contact": {
-    "sources": "https://github.com/ashhhleyyy/player-pronouns",
-    "issues": "https://github.com/ashhhleyyy/player-pronouns/issues",
-    "homepage": "https://ashhhleyyy.dev/projects/2021/player-pronouns"
+    "source": "https://github.com/wildeprojekt/projekt-pronouns",
+    "original": "https://github.com/ashhhleyyy/player-pronouns"
   },
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
     "main": [
-      "dev.ashhhleyyy.playerpronouns.impl.PlayerPronouns"
+      "org.wildeprojekt.pronouns.impl.ProjektPronouns"
     ]
   },
   "depends": {

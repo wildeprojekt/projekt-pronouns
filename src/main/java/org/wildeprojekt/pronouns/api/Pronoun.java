@@ -1,11 +1,11 @@
-package dev.ashhhleyyy.playerpronouns.api;
+package org.wildeprojekt.pronouns.api;
 
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.ashhhleyyy.playerpronouns.impl.PlayerPronouns;
+import org.wildeprojekt.pronouns.impl.ProjektPronouns;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -41,7 +41,7 @@ public record Pronoun(
                     if (col != null) {
                         style = style.withColor(col);
                     } else {
-                        PlayerPronouns.LOGGER.warn("Invalid formatting: {}", format);
+                        ProjektPronouns.LOGGER.warn("Invalid formatting: {}", format);
                     }
                 }
             }
@@ -78,7 +78,7 @@ public record Pronoun(
      * @return A version of this pronoun formatted as a {@link MutableComponent}
      */
     public MutableComponent toText() {
-        return Component.literal(this.pronoun).setStyle(this.style);
+        return Component.translatable(this.pronoun).setStyle(this.style);
     }
 
     @Override

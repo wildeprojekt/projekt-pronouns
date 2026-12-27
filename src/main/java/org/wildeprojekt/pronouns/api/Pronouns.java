@@ -1,8 +1,8 @@
-package dev.ashhhleyyy.playerpronouns.api;
+package org.wildeprojekt.pronouns.api;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.ashhhleyyy.playerpronouns.impl.data.PronounList;
+import org.wildeprojekt.pronouns.impl.data.PronounList;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
@@ -45,7 +45,7 @@ public record Pronouns(
     }
 
     public static Pronouns fromString(String pronouns, boolean remote, @Nullable Identifier provider) {
-        Component formatted = PronounList.get().getCalculatedPronounStrings().getOrDefault(pronouns, Component.literal(pronouns));
+        Component formatted = PronounList.get().getCalculatedPronounStrings().getOrDefault(pronouns, Component.translatable(pronouns));
         return new Pronouns(pronouns, formatted, remote, provider);
     }
 }

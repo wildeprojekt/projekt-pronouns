@@ -1,4 +1,4 @@
-package dev.ashhhleyyy.playerpronouns.impl;
+package org.wildeprojekt.pronouns.impl;
 
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
@@ -8,7 +8,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.ashhhleyyy.playerpronouns.api.Pronoun;
+import org.wildeprojekt.pronouns.api.Pronoun;
 import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.IOException;
@@ -40,7 +40,7 @@ public record Config(
     }
 
     public static Config load() {
-        Path path = FabricLoader.getInstance().getConfigDir().resolve("player-pronouns.json");
+        Path path = FabricLoader.getInstance().getConfigDir().resolve("wildeprojekt/pronouns.json");
         if (!Files.exists(path)) {
             Config config = new Config();
             Optional<JsonElement> result = CODEC.encodeStart(JsonOps.INSTANCE, config).result();
@@ -48,10 +48,10 @@ public record Config(
                 try {
                     Files.writeString(path, new GsonBuilder().setPrettyPrinting().create().toJson(result.get()));
                 } catch (IOException e) {
-                    PlayerPronouns.LOGGER.warn("Failed to save default config!", e);
+                    ProjektPronouns.LOGGER.warn("Failed to save default config!", e);
                 }
             } else {
-                PlayerPronouns.LOGGER.warn("Failed to save default config!");
+                ProjektPronouns.LOGGER.warn("Failed to save default config!");
             }
             return new Config();
         } else {
@@ -60,11 +60,11 @@ public record Config(
                 JsonElement ele = JsonParser.parseString(s);
                 DataResult<Config> result = CODEC.decode(JsonOps.INSTANCE, ele).map(Pair::getFirst);
                 Optional<DataResult.Error<Config>> err = result.error();
-                err.ifPresent(e -> PlayerPronouns.LOGGER.warn("Failed to load config: {}", e.message()));
+                err.ifPresent(e -> ProjektPronouns.LOGGER.warn("Failed to load config: {}", e.message()));
                 Config config = result.result().orElseGet(Config::new);
                 if (err.isEmpty() && ele.getAsJsonObject().has("enable_pronoundb_sync")) {
                     if (ele.getAsJsonObject().get("enable_pronoundb_sync").getAsBoolean()) {
-                        PlayerPronouns.LOGGER.warn("Config option `enable_pronoundb_sync` is legacy and will be removed in the next release. Please set `integrations.pronoundb` to `true` instead.");
+                        ProjektPronouns.LOGGER.warn("Config option `enable_pronoundb_sync` is legacy and will be removed in the next release. Please set `integrations.pronoundb` to `true` instead.");
                         config = new Config(config.allowCustom, config.single, config.pairs, config.defaultPlaceholder, new Integrations(
                                 true
                         ), config.maxPronounLength);
@@ -72,7 +72,7 @@ public record Config(
                 }
                 return config;
             } catch (IOException e) {
-                PlayerPronouns.LOGGER.warn("Failed to load config!", e);
+                ProjektPronouns.LOGGER.warn("Failed to load config!", e);
                 return new Config();
             }
         }

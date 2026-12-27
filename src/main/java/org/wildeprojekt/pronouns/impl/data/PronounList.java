@@ -1,11 +1,11 @@
-package dev.ashhhleyyy.playerpronouns.impl.data;
+package org.wildeprojekt.pronouns.impl.data;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import dev.ashhhleyyy.playerpronouns.api.Pronoun;
-import dev.ashhhleyyy.playerpronouns.impl.Config;
-import dev.ashhhleyyy.playerpronouns.impl.PlayerPronouns;
+import org.wildeprojekt.pronouns.api.Pronoun;
+import org.wildeprojekt.pronouns.impl.Config;
+import org.wildeprojekt.pronouns.impl.ProjektPronouns;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -66,7 +66,7 @@ public class PronounList {
             jsonPairs.forEach(e -> pairs.add(new Pronoun(e.getAsString(), Style.EMPTY)));
             return new Tuple<>(single, pairs);
         } catch (IOException e) {
-            PlayerPronouns.LOGGER.error("Failed to load default pronouns!", e);
+            ProjektPronouns.LOGGER.error("Failed to load default pronouns!", e);
             return new Tuple<>(Collections.emptyList(), Collections.emptyList());
         }
     }
@@ -91,9 +91,9 @@ public class PronounList {
                 if (i == j) continue;
                 Pronoun a = combinedPairs.get(i);
                 Pronoun b = combinedPairs.get(j);
-                MutableComponent combined = Component.literal("");
+                MutableComponent combined = Component.translatable("");
                 combined.append(a.toText());
-                combined.append(Component.literal("/"));
+                combined.append(Component.translatable("/"));
                 combined.append(b.toText());
                 ret.put(a.pronoun() + "/" + b.pronoun(), combined);
             }
